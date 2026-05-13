@@ -1,0 +1,30 @@
+﻿@page "{id:int}"
+@model RecipeApp.Pages.Categories.EditModel
+@{
+    ViewData["Title"] = "Редактирай категория";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h2 class="mb-4">✏️ Редактирай категория</h2>
+
+    <form method="post" class="card p-4 shadow-sm">
+        <input type="hidden" asp-for="Category.Id" />
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Име *</label>
+            <input asp-for="Category.Name" class="form-control" />
+            <span asp-validation-for="Category.Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Описание</label>
+            <textarea asp-for="Category.Description" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-warning">💾 Запази</button>
+            <a href="/Categories" class="btn btn-secondary">Назад</a>
+        </div>
+    </form>
+</div>

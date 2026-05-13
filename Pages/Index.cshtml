@@ -1,0 +1,78 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Начало";
+}
+
+<!-- Hero секция -->
+<div class="bg-success text-white py-5 mb-5">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">🍽️ RecipeApp</h1>
+        <p class="lead">Твоята платформа за споделяне и управление на готварски рецепти</p>
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <a href="/Recipes/Create" class="btn btn-light btn-lg">➕ Добави рецепта</a>
+            <a href="/Recipes" class="btn btn-outline-light btn-lg">🔍 Разгледай рецепти</a>
+        </div>
+    </div>
+</div>
+
+<!-- Предимства -->
+<div class="container mb-5">
+    <h2 class="text-center mb-4">Защо да използваш RecipeApp?</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <div class="fs-1">📝</div>
+                    <h5 class="card-title">Лесно добавяне</h5>
+                    <p class="card-text text-muted">Добавяй рецепти бързо и лесно с удобна форма.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <div class="fs-1">🔍</div>
+                    <h5 class="card-title">Удобно търсене</h5>
+                    <p class="card-text text-muted">Търси по име, съставки, автор и категория.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <div class="fs-1">📂</div>
+                    <h5 class="card-title">Подредени категории</h5>
+                    <p class="card-text text-muted">Рецептите са организирани по категории.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <div class="fs-1">📸</div>
+                    <h5 class="card-title">Качване на снимки</h5>
+                    <p class="card-text text-muted">Добавяй снимки към своите рецепти.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <div class="fs-1">💾</div>
+                    <h5 class="card-title">Съхранение в база данни</h5>
+                    <p class="card-text text-muted">Всичко се пази сигурно в база данни.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <div class="fs-1">📱</div>
+                    <h5 class="card-title">Адаптивен дизайн</h5>
+                    <p class="card-text text-muted">Работи перфектно на телефон и компютър.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,106 @@
+﻿@page "{id:int}"
+@model RecipeApp.Pages.Recipes.EditModel
+@{
+    ViewData["Title"] = "Редактирай рецепта";
+}
+
+<div class="container mt-4" style="max-width: 800px;">
+    <h2 class="mb-4">✏️ Редактирай рецепта</h2>
+
+    <form method="post" enctype="multipart/form-data" class="card p-4 shadow-sm">
+        <input type="hidden" asp-for="Recipe.Id" />
+        <input type="hidden" asp-for="Recipe.CreatedAt" />
+        <input type="hidden" asp-for="Recipe.ImagePath" />
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Име на рецептата *</label>
+            <input asp-for="Recipe.Title" class="form-control" />
+            <span asp-validation-for="Recipe.Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Кратко описание *</label>
+            <textarea asp-for="Recipe.Description" class="form-control" rows="2"></textarea>
+            <span asp-validation-for="Recipe.Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Съставки *</label>
+            <textarea asp-for="Recipe.Ingredients" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Recipe.Ingredients" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Инструкции за приготвяне *</label>
+            <textarea asp-for="Recipe.Instructions" class="form-control" rows="5"></textarea>
+            <span asp-validation-for="Recipe.Instructions" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Време (минути) *</label>
+                <input asp-for="Recipe.PreparationTime" type="number" class="form-control" />
+                <span asp-validation-for="Recipe.PreparationTime" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Брой порции *</label>
+                <input asp-for="Recipe.Servings" type="number" class="form-control" />
+                <span asp-validation-for="Recipe.Servings" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Трудност *</label>
+                <select asp-for="Recipe.Difficulty" class="form-select">
+                    <option value="">-- Избери --</option>
+                    <option value="Лесна">Лесна</option>
+                    <option value="Средна">Средна</option>
+                    <option value="Трудна">Трудна</option>
+                </select>
+                <span asp-validation-for="Recipe.Difficulty" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Категория *</label>
+                <select asp-for="Recipe.CategoryId" class="form-select">
+                    <option value="">-- Избери категория --</option>
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <option value="@cat.Id">@cat.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="Recipe.CategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Автор *</label>
+                <input asp-for="Recipe.AuthorName" class="form-control" />
+                <span asp-validation-for="Recipe.AuthorName" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Нова снимка (незадължително)</label>
+            @if (!string.IsNullOrEmpty(Model.Recipe.ImagePath))
+            {
+                <div class="mb-2">
+                    <img src="@Model.Recipe.ImagePath" style="height: 100px; object-fit: cover;" class="rounded" />
+                    <small class="text-muted d-block">Текуща снимка</small>
+                </div>
+            }
+            <input type="file" name="Image" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-warning">💾 Запази промените</button>
+            <a href="/Recipes" class="btn btn-secondary">Назад</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

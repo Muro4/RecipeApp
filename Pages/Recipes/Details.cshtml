@@ -1,0 +1,69 @@
+﻿@page "{id:int}"
+@model RecipeApp.Pages.Recipes.DetailsModel
+@{
+    ViewData["Title"] = Model.Recipe.Title;
+}
+
+<div class="container mt-4" style="max-width: 900px;">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="card shadow-sm">
+        <img src="@(Model.Recipe.ImagePath ?? "/uploads/default.jpg")"
+             class="card-img-top"
+             style="max-height: 400px; object-fit: cover;"
+             alt="@Model.Recipe.Title" />
+
+        <div class="card-body">
+            <h2 class="card-title">@Model.Recipe.Title</h2>
+
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <span class="badge bg-primary fs-6">@Model.Recipe.Category?.Name</span>
+                </div>
+                <div class="col-md-3">
+                    <span class="badge bg-warning text-dark fs-6">⚡ @Model.Recipe.Difficulty</span>
+                </div>
+                <div class="col-md-3">
+                    <span class="badge bg-info text-dark fs-6">⏱️ @Model.Recipe.PreparationTime мин.</span>
+                </div>
+                <div class="col-md-3">
+                    <span class="badge bg-success fs-6">🍽️ @Model.Recipe.Servings порции</span>
+                </div>
+            </div>
+
+            <p class="text-muted">@Model.Recipe.Description</p>
+
+            <hr />
+
+            <h5>🧂 Съставки</h5>
+            <ul>
+                @foreach (var ingredient in Model.Recipe.Ingredients.Split('\n'))
+                {
+                    <li>@ingredient</li>
+                }
+            </ul>
+
+            <hr />
+
+            <h5>📋 Инструкции</h5>
+            <p style="white-space: pre-line;">@Model.Recipe.Instructions</p>
+
+            <hr />
+
+            <p class="text-muted small">
+                👤 <strong>Автор:</strong> @Model.Recipe.AuthorName &nbsp;|&nbsp;
+                📅 <strong>Публикувана:</strong> @Model.Recipe.CreatedAt.ToString("dd.MM.yyyy")
+            </p>
+        </div>
+
+        <div class="card-footer d-flex gap-2">
+            <a href="/Recipes" class="btn btn-secondary">⬅️ Назад</a>
+            <a href="/Recipes/Edit/@Model.Recipe.Id" class="btn btn-warning">✏️ Редактирай</a>
+            <a href="/Recipes/Delete/@Model.Recipe.Id" class="btn btn-danger">🗑️ Изтрий</a>
+        </div>
+    </div>
+</div>

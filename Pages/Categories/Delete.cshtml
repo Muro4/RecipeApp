@@ -1,0 +1,25 @@
+﻿@page "{id:int}"
+@model RecipeApp.Pages.Categories.DeleteModel
+@{
+    ViewData["Title"] = "Изтрий категория";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card shadow-sm border-danger">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">🗑️ Изтриване на категория</h4>
+        </div>
+        <div class="card-body">
+            <p class="fs-5">Сигурен ли си, че искаш да изтриеш:</p>
+            <h4 class="text-danger">@Model.Category.Name</h4>
+            <p class="text-danger fw-bold">Това действие е необратимо!</p>
+        </div>
+        <div class="card-footer d-flex gap-2">
+            <form method="post">
+                <input type="hidden" asp-for="Category.Id" />
+                <button type="submit" class="btn btn-danger">✅ Да, изтрий</button>
+            </form>
+            <a href="/Categories" class="btn btn-secondary">❌ Откажи</a>
+        </div>
+    </div>
+</div>  

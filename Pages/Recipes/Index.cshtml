@@ -1,0 +1,156 @@
+﻿@page
+@model RecipeApp.Pages.Recipes.IndexModel
+@{
+    ViewData["Title"] = "Всички рецепти";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">🍽️ Всички рецепти</h2>
+
+    <!-- Търсене и филтриране -->
+    <div class="card p-3 mb-4">
+        <form method="get">
+            <div class="row g-2">
+                <div class="col-md-3">
+                    <input type="text" name="Search" value="@Model.Search" class="form-control" placeholder="Търси рецепта..." />
+                </div>
+                <div class="col-md-2">
+                    <select name="CategoryId" class="form-select">
+                        <option value="">Всички категории</option>
+                        @foreach (var cat in Model.Categories)
+                        {
+                            if (Model.CategoryId == cat.Id)
+                            {
+                                <option value="@cat.Id" selected>@cat.Name</option>
+                            }
+                            else
+                            {
+                                <option value="@cat.Id">@cat.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="Difficulty" class="form-select">
+                        <option value="">Всички нива</option>
+                        @if (Model.Difficulty == "Лесна")
+                        {
+                            <option value="Лесна" selected>Лесна</option>
+                        }
+                        else
+                        {
+                            <option value="Лесна">Лесна</option>
+                        }
+                        @if (Model.Difficulty == "Средна")
+                        {
+                            <option value="Средна" selected>Средна</option>
+                        }
+                        else
+                        {
+                            <option value="Средна">Средна</option>
+                        }
+                        @if (Model.Difficulty == "Трудна")
+                        {
+                            <option value="Трудна" selected>Трудна</option>
+                        }
+                        else
+                        {
+                            <option value="Трудна">Трудна</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <input type="number" name="MaxTime" value="@Model.MaxTime" class="form-control" placeholder="Макс. минути" />
+                </div>
+                <div class="col-md-2">
+                    <select name="Sort" class="form-select">
+                        @if (Model.Sort == "newest")
+                        {
+                            <option value="newest" selected>Най-нови</option>
+                        }
+                        else
+                        {
+                            <option value="newest">Най-нови</option>
+                        }
+                        @if (Model.Sort == "oldest")
+                        {
+                            <option value="oldest" selected>Най-стари</option>
+                        }
+                        else
+                        {
+                            <option value="oldest">Най-стари</option>
+                        }
+                        @if (Model.Sort == "name")
+                        {
+                            <option value="name" selected>По име</option>
+                        }
+                        else
+                        {
+                            <option value="name">По име</option>
+                        }
+                        @if (Model.Sort == "time")
+                        {
+                            <option value="time" selected>По време</option>
+                        }
+                        else
+                        {
+                            <option value="time">По време</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-1">
+                    <button type="submit" class="btn btn-primary w-100">🔍</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Брой рецепти -->
+    <p class="text-muted">Намерени рецепти: <strong>@Model.Recipes.Count</strong></p>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <!-- Карти с рецепти -->
+    @if (Model.Recipes.Count == 0)
+    {
+        <div class="alert alert-info">Няма намерени рецепти.</div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var recipe in Model.Recipes)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <img src="@(recipe.ImagePath ?? "/uploads/default.jpg")"
+                             class="card-img-top"
+                             style="height: 200px; object-fit: cover;"
+                             alt="@recipe.Title" />
+                        <div class="card-body">
+                            <h5 class="card-title">@recipe.Title</h5>
+                            <p class="card-text text-muted small">@recipe.Description</p>
+                            <ul class="list-unstyled small">
+                                <li>📂 <strong>Категория:</strong> @recipe.Category?.Name</li>
+                                <li>⏱️ <strong>Време:</strong> @recipe.PreparationTime мин.</li>
+                                <li>🍽️ <strong>Порции:</strong> @recipe.Servings</li>
+                                <li>⚡ <strong>Трудност:</strong> @recipe.Difficulty</li>
+                                <li>👤 <strong>Автор:</strong> @recipe.AuthorName</li>
+                                <li>📅 <strong>Добавена:</strong> @recipe.CreatedAt.ToString("dd.MM.yyyy")</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer">
+                            <a href="/Recipes/Details/@recipe.Id" class="btn btn-primary btn-sm w-100">Детайли</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <div class="mt-4">
+        <a href="/Recipes/Create" class="btn btn-success">➕ Добави рецепта</a>
+    </div>
+</div>

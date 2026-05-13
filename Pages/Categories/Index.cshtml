@@ -1,0 +1,36 @@
+﻿@page
+@model RecipeApp.Pages.Categories.IndexModel
+@{
+    ViewData["Title"] = "Категории";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📂 Категории</h2>
+        <a href="/Categories/Create" class="btn btn-success">➕ Добави категория</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var cat in Model.Categories)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">📂 @cat.Name</h5>
+                        <p class="card-text text-muted">@cat.Description</p>
+                        <span class="badge bg-primary">@cat.Recipes.Count рецепти</span>
+                    </div>
+                    <div class="card-footer d-flex gap-2">
+                        <a href="/Categories/Edit/@cat.Id" class="btn btn-warning btn-sm">✏️ Редактирай</a>
+                        <a href="/Categories/Delete/@cat.Id" class="btn btn-danger btn-sm">🗑️ Изтрий</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
